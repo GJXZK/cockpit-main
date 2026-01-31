@@ -72,8 +72,8 @@ const chartOptions = ref<echarts.EChartsOption>({
       name: "总蒸汽流量 t/h",
       nameLocation: "middle",
       nameGap: 25,
-      min: 40,
-      max: 90,
+      min: 20,
+      max: 120,
       axisLine: {
         lineStyle: { color: "rgba(255,255,255,0.4)" },
       },
@@ -118,7 +118,7 @@ const chartOptions = ref<echarts.EChartsOption>({
     nameLocation: "middle",
     nameRotate: 0,
     min: 20,
-    max: 50,
+    max: 70,
     interval: 5,
     axisLine: { lineStyle: { color: "rgba(255,255,255,0)" } },
     axisTick: {

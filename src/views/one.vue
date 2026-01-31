@@ -262,7 +262,7 @@ onUnmounted(() => {
                       <div class="text-white text-[20px]">
                         发电功率:{{
                           toFixedTwo(overviewData?.generation_power)
-                        }}
+                        }} MW
                       </div>
                     </div>
                   </div>
@@ -275,13 +275,13 @@ onUnmounted(() => {
                     <!-- 蒸汽信息 -->
                     <div class="absolute w-[50%] top-[-14%] left-[10%]">
                       <div class="text-white text-[18px]">
-                        蒸汽流量:{{ overviewData?.inlet_steam_flow }}
+                        蒸汽流量: {{ overviewData?.inlet_steam_flow ?? 0 }}{{ overviewData?.inlet_steam_flow != null ? ' t/h' : '' }}
                       </div>
                       <div class="text-white text-[18px] mt-[10%] ml-[35%]">
-                        蒸汽温度:{{ overviewData?.inlet_steam_temperature }}
+                        蒸汽温度:{{ overviewData?.inlet_steam_temperature ?? 0 }}{{ overviewData?.inlet_steam_temperature != null ? ' ℃' : '' }}
                       </div>
                       <div class="text-white text-[18px] mt-[2%] ml-[35%]">
-                        蒸汽压力:{{ overviewData?.inlet_steam_pressure }}
+                        蒸汽压力:{{ overviewData?.inlet_steam_pressure ?? 0 }}{{ overviewData?.inlet_steam_pressure != null ? ' MPa' : ''   }}
                       </div>
                     </div>
 
@@ -289,13 +289,13 @@ onUnmounted(() => {
                       <!-- 蒸汽信息 -->
                       <div class="">
                         <div class="text-white text-[18px] ml-[45%]">
-                          蒸汽流量:{{ overviewData?.outlet_steam_flow }}
+                          蒸汽流量:{{ overviewData?.outlet_steam_flow ?? 0 }}{{ overviewData?.outlet_steam_flow != null ? ' t/h' : '' }}
                         </div>
                         <div class="text-white text-[18px] mt-[10%] ml-[5%]">
-                          真空:{{ overviewData?.outlet_vacuum }}
+                          真空:{{ overviewData?.outlet_vacuum ?? 0 }}{{ overviewData?.outlet_vacuum != null ? ' kPa' : '' }}
                         </div>
                         <div class="text-white text-[18px] mt-[2%] ml-[5%]">
-                          汽室温度:{{ overviewData?.outlet_casing_temperature }}
+                          汽室温度:{{ overviewData?.outlet_casing_temperature ?? 0 }}{{ overviewData?.outlet_casing_temperature != null ? ' ℃' : '' }}
                         </div>
                       </div>
                     </div>

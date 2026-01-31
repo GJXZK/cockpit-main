@@ -73,13 +73,15 @@ const chartOptions = ref<EChartsOption>({
   yAxis: {
     type: "value",
     name: "%",
+    min: 0,
+    max: 35,
     axisLine: { lineStyle: { color: "#999" } },
     splitLine: { lineStyle: { color: "rgba(255,255,255,0.2)" } },
     axisLabel: { color: "#ccc" },
   },
   series: [
     {
-      name: "1#机实时发电效率",
+      name: `${props.mid}#机实时发电效率`,
       type: "line",
       smooth: true,
       symbol: "none",
@@ -108,7 +110,7 @@ const chartOptions = ref<EChartsOption>({
     },
   ],
   legend: {
-    data: ["1#机实时发电效率", "投用前平均发电效率"],
+    data: [`${props.mid}#机实时发电效率`, "投用前平均发电效率"],
     top: 0,
     textStyle: { color: "#ccc" },
   },
@@ -165,6 +167,8 @@ const processChartData = () => {
 };
 
 onMounted(async () => {
+  console.log(props.mid);
+  
   await getThermalEfficiencyTrend();
   processChartData();
 });

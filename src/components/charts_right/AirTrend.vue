@@ -76,7 +76,7 @@ const chartOptions = ref<EChartsOption>({
   },
   series: [
     {
-      name: "1#机实时汽耗",
+      name: `${props.mid}#机实时汽耗`,
       type: "line",
       smooth: true,
       symbol: "none",
@@ -90,7 +90,7 @@ const chartOptions = ref<EChartsOption>({
       data: [],
     },
     {
-      name: "1#机汽耗标杆",
+      name: `${props.mid}#机汽耗标杆`,
       type: "line",
       data: [],
       lineStyle: {
@@ -105,7 +105,7 @@ const chartOptions = ref<EChartsOption>({
     },
   ],
   legend: {
-    data: ["1#机实时汽耗", "1#机汽耗标杆"],
+    data: [`${props.mid}#机实时汽耗`, `${props.mid}#机汽耗标杆`],
     top: 0,
     textStyle: { color: "#ccc" },
     formatter: function (name: string) {

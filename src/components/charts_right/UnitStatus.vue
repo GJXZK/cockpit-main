@@ -2,7 +2,7 @@
 import Echart from "@/components/common/Echart.vue";
 import type { EChartsOption } from "echarts";
 import ChartHeader from "@/components/common/ChartHeader.vue";
-import { ref, onMounted, watch } from "vue";
+import { ref, onMounted, watch, computed } from "vue";
 import turbineService, {
   type UnitDiagnosisData,
 } from "@/api/turbineService.ts";
@@ -147,7 +147,7 @@ const processChartData = () => {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
-        })
+        }),
       );
       validData.push(hdi);
     }
@@ -167,6 +167,10 @@ const processChartData = () => {
     if (series0) series0.data = validData;
   }
 };
+// 取最新 HDI 值
+const currentHdi = computed(() => {
+  return unitDiagnosisData.value?.health_degradation_index?.[0] ?? 0;
+});
 // 弹出框逻辑
 let showAlert = ref<boolean>(false);
 
@@ -192,27 +196,55 @@ onMounted(async () => {
     <ChartHeader title="机组状态诊断" />
     <div class="frame-bg">
       <!-- HDI状态说明 -->
-      <div class="flex justify-center items-center space-x-6 mx-2 pt-2">
-        <div class="space-x-1 flex flex-col items-center">
+      <div class="flex justify-center items-start space-x-12 mx-2 pt-2">
+        <!-- 健康 -->
+        <div class="flex flex-col items-center">
           <div class="flex items-center">
-            <span class="text-[#419c51]">●</span>&nbsp
-            <span class=" text-white text-[14px]">HDI 0-0.3 健康</span>
+            <span class="text-[#419c51]">●</span>&nbsp;
+            <span class="text-white text-[14px]">HDI 0-0.3 健康</span>
           </div>
-          <div class="text-[#c4d14b] text-[12px]">驾驶舱评分：90分</div>
+          <!-- 固定高度，保证三列对齐 -->
+          <div
+            class="text-[#c4d14b] text-[12px] min-h-[16px]"
+            v-show="currentHdi <= 0.3"
+          >
+            健康度评分：90分
+          </div>
+          <!-- 空占位（当不显示评分时） -->
+          <div v-show="currentHdi > 0.3" class="min-h-[16px]"></div>
         </div>
-        <div class="space-x-1 flex flex-col items-center">
+
+        <!-- 正常 -->
+        <div class="flex flex-col items-center">
           <div class="flex items-center">
-            <span class="text-[#faad14]">●</span>&nbsp
+            <span class="text-[#faad14]">●</span>&nbsp;
             <span class="text-white text-[14px]">HDI 0.3-0.6 正常</span>
           </div>
-          <div class="text-[#c4d14b] text-[12px]">驾驶舱评分：60分</div>
-        </div>
-        <div class="space-x-1 flex flex-col items-center">
-          <div class="flex items-center">
-            <span class="text-[#ff7a45]">●</span>&nbsp
-            <span class="text-white text-[14px]">HDI>0.6 异常</span>
+          <div
+            class="text-[#c4d14b] text-[12px] min-h-[16px]"
+            v-show="currentHdi > 0.3 && currentHdi <= 0.6"
+          >
+            健康度评分：60分
           </div>
-          <div class="text-[#c4d14b] text-[12px]">驾驶舱评分：40分</div>
+          <div
+            v-show="currentHdi <= 0.3 || currentHdi > 0.6"
+            class="min-h-[16px]"
+          ></div>
+        </div>
+
+        <!-- 异常 -->
+        <div class="flex flex-col items-center">
+          <div class="flex items-center">
+            <span class="text-[#ff7a45]">●</span>&nbsp;
+            <span class="text-white text-[14px]">HDI&gt;0.6 异常</span>
+          </div>
+          <div
+            class="text-[#c4d14b] text-[12px] min-h-[16px]"
+            v-show="currentHdi > 0.6"
+          >
+            健康度评分：40分
+          </div>
+          <div v-show="currentHdi <= 0.6" class="min-h-[16px]"></div>
         </div>
       </div>
 
